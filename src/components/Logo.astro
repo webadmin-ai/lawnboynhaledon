@@ -1,0 +1,96 @@
+---
+interface Props {
+  size?: number;
+  showText?: boolean;
+  markColor?: string;
+  textColor?: string;
+}
+
+const { size = 56, showText = true, markColor = "#1c6b34", textColor = "#123a1f" } = Astro.props;
+---
+
+<div class="logo" style={`--mark:${markColor}; --text:${textColor};`}>
+  <svg
+    class="logo-mark"
+    width={size}
+    height={size}
+    viewBox="0 0 120 120"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="LawnBoy Landscaping house and LB monogram mark"
+  >
+    <!-- chimney -->
+    <path d="M34 34V22H44V26" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- house outline -->
+    <path
+      d="M14 108V52L60 14L106 52V108"
+      stroke="var(--mark)"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- L / B monogram -->
+    <path
+      d="M42 44V80H58"
+      stroke="var(--mark)"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M58 44H70C75 44 78 47 78 52C78 57 75 59 70 59H58M58 59H72C77 59 80 62 80 67C80 72 77 76 72 76H58V44"
+      stroke="var(--mark)"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  {
+    showText && (
+      <div class="logo-text">
+        <span class="logo-name">
+          Lawn<span class="accent">Boy</span>
+        </span>
+        <span class="logo-sub">Landscaping LLC</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  .logo-name .accent {
+    color: var(--mark);
+  }
+
+  .logo-sub {
+    margin-top: 5px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--mark);
+    opacity: 0.85;
+  }
+</style>

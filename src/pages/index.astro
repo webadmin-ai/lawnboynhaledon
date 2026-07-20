@@ -1,0 +1,541 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import StripeArrow from "../components/StripeArrow.astro";
+import RingSwoosh from "../components/RingSwoosh.astro";
+import Icon from "../components/Icon.astro";
+
+const services = [
+  {
+    icon: "mow",
+    title: "Lawn Mowing & Maintenance",
+    text: "Weekly or bi-weekly mowing, edging, trimming, and clean-up so your lawn always looks sharp.",
+  },
+  {
+    icon: "design",
+    title: "Landscape Design & Installation",
+    text: "Plant beds, sod, and hardscape touches designed to fit your property and your budget.",
+  },
+  {
+    icon: "trim",
+    title: "Hedge & Shrub Trimming",
+    text: "Precision shaping and pruning that keeps shrubs, hedges, and small trees healthy and tidy.",
+  },
+  {
+    icon: "leaf",
+    title: "Spring & Fall Cleanup",
+    text: "Leaf removal, bed clean-outs, and seasonal prep to get your yard ready for what's next.",
+  },
+  {
+    icon: "mulch",
+    title: "Mulching & Bed Maintenance",
+    text: "Fresh mulch and ongoing bed upkeep that locks in moisture and keeps weeds out.",
+  },
+  {
+    icon: "snow",
+    title: "Snow Removal",
+    text: "Reliable plowing and shoveling for driveways and walkways through the winter season.",
+  },
+];
+
+const areas = [
+  "North Haledon",
+  "Haledon",
+  "Wayne",
+  "Hawthorne",
+  "Wyckoff",
+  "Franklin Lakes",
+  "Ridgewood",
+  "Pompton Lakes",
+  "Totowa",
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content="LawnBoy Landscaping LLC — lawn mowing, landscape design, cleanups, mulching and snow removal serving North Haledon, NJ and surrounding towns. Call (973) 861-3846."
+    />
+    <title>LawnBoy Landscaping LLC | North Haledon, NJ</title>
+  </head>
+  <body>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-decor" aria-hidden="true">
+        <div class="decor-stripe"><StripeArrow /></div>
+        <div class="decor-ring"><RingSwoosh /></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <Logo size={64} showText={true} />
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">North Haledon, NJ &amp; Surrounding Areas</p>
+          <h1>Lawn care and landscaping done the reliable way.</h1>
+          <p class="hero-lede">
+            From weekly mowing to full landscape makeovers, LawnBoy Landscaping keeps your
+            property looking its best all year round.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+19738613846">
+              <Icon name="phone" size={18} />
+              Call (973) 861-3846
+            </a>
+            <a class="btn btn-outline" href="mailto:lblandscapingmc@gmail.com">
+              <Icon name="mail" size={18} />
+              Email for a Free Estimate
+            </a>
+          </div>
+        </div>
+
+        <div class="owner-banner">
+          <div class="owner-banner-name">
+            <span class="owner-name">Miguel Alas</span>
+            <span class="owner-role">Owner</span>
+          </div>
+          <p class="owner-banner-text">
+            Locally owned and operated &mdash; hands-on quality on every property, every visit.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Services -->
+      <section class="section" id="services">
+        <div class="container">
+          <p class="eyebrow">What We Do</p>
+          <h2>Services built around your property</h2>
+          <div class="service-grid">
+            {
+              services.map((service) => (
+                <div class="service-card">
+                  <div class="service-icon">
+                    <Icon name={service.icon as any} />
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Areas Served -->
+      <section class="section section-muted" id="areas">
+        <div class="container">
+          <p class="eyebrow">Where We Work</p>
+          <h2>Proudly serving North Haledon and nearby towns</h2>
+          <p class="section-lede">
+            Based in North Haledon, NJ, LawnBoy Landscaping serves homeowners throughout Passaic
+            and Bergen County.
+          </p>
+          <ul class="area-list">
+            {
+              areas.map((area) => (
+                <li class="area-chip">
+                  <Icon name="pin" size={16} />
+                  {area}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact">
+        <div class="container contact-inner">
+          <div class="contact-copy">
+            <p class="eyebrow eyebrow-light">Get In Touch</p>
+            <h2>Ready for a lawn you don't have to think about?</h2>
+            <p class="section-lede light">
+              Reach out for a free, no-obligation estimate. We typically reply within one business
+              day.
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <a class="contact-row" href="tel:+19738613846">
+              <span class="contact-icon"><Icon name="phone" size={20} /></span>
+              <span>
+                <span class="contact-label">Call or Text</span>
+                <span class="contact-value">(973) 861-3846</span>
+              </span>
+            </a>
+            <a class="contact-row" href="mailto:lblandscapingmc@gmail.com">
+              <span class="contact-icon"><Icon name="mail" size={20} /></span>
+              <span>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">lblandscapingmc@gmail.com</span>
+              </span>
+            </a>
+            <div class="contact-row">
+              <span class="contact-icon"><Icon name="pin" size={20} /></span>
+              <span>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">North Haledon, NJ</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <Logo size={30} showText={true} markColor="#a3d982" textColor="#f5f8f3" />
+        <p>&copy; 2026 LawnBoy Landscaping LLC &middot; North Haledon, NJ</p>
+      </div>
+    </footer>
+
+    <style>
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--white);
+        padding-bottom: 40px;
+      }
+
+      .hero-decor {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .decor-stripe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100%;
+        opacity: 0.9;
+      }
+
+      .decor-ring {
+        position: absolute;
+        bottom: -40px;
+        left: -20px;
+        width: 260px;
+        height: 260px;
+        opacity: 0.55;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        padding-top: 40px;
+      }
+
+      .hero-top {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 44px;
+      }
+
+      .hero-copy {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2rem, 4.5vw, 3.1rem);
+        color: var(--green-900);
+      }
+
+      .hero-lede {
+        font-size: 1.1rem;
+        color: var(--ink-soft);
+        max-width: 560px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .btn-outline {
+        background: var(--white);
+        color: var(--green-700);
+        border-color: var(--green-700);
+      }
+
+      .btn-outline:hover {
+        background: var(--green-100);
+        transform: translateY(-2px);
+      }
+
+      .owner-banner {
+        margin-top: 56px;
+        background: var(--green-900);
+        border-radius: var(--radius);
+        padding: 26px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .owner-banner-name {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .owner-name {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: var(--white);
+        letter-spacing: 0.01em;
+      }
+
+      .owner-role {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green-300);
+      }
+
+      .owner-banner-text {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.95rem;
+        max-width: 420px;
+      }
+
+      .section {
+        padding: 86px 0;
+      }
+
+      .section-muted {
+        background: var(--green-100);
+      }
+
+      .section h2 {
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        color: var(--green-900);
+        margin-top: 10px;
+        max-width: 640px;
+      }
+
+      .section-lede {
+        margin-top: 14px;
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+        max-width: 620px;
+      }
+
+      .service-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+      }
+
+      .service-card {
+        background: var(--white);
+        border: 1px solid rgba(18, 58, 31, 0.08);
+        border-radius: var(--radius);
+        padding: 28px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+
+      .service-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--green-100);
+        color: var(--green-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .service-card h3 {
+        font-size: 1.08rem;
+        color: var(--green-900);
+        margin-bottom: 10px;
+      }
+
+      .service-card p {
+        color: var(--ink-soft);
+        font-size: 0.94rem;
+        line-height: 1.55;
+      }
+
+      .area-list {
+        list-style: none;
+        margin: 34px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .area-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--white);
+        border: 1px solid rgba(18, 58, 31, 0.12);
+        color: var(--green-800);
+        font-weight: 600;
+        font-size: 0.92rem;
+        padding: 10px 18px;
+        border-radius: 999px;
+      }
+
+      .area-chip :global(svg) {
+        color: var(--green-500);
+      }
+
+      .contact {
+        background: var(--green-900);
+        color: var(--white);
+      }
+
+      .contact-inner {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .eyebrow-light {
+        color: var(--green-300);
+      }
+
+      .eyebrow-light::before {
+        background: var(--green-300);
+      }
+
+      .contact h2 {
+        color: var(--white);
+      }
+
+      .section-lede.light {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .contact-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--white);
+        transition: background 0.15s ease;
+      }
+
+      a.contact-row:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .contact-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--green-300);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contact-label {
+        display: block;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 3px;
+      }
+
+      .contact-value {
+        display: block;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+
+      .footer {
+        background: var(--green-900);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 26px 0 34px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .footer-inner p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 720px) {
+        .contact-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .owner-banner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .decor-stripe,
+        .decor-ring {
+          width: 160px;
+        }
+
+        .decor-ring {
+          height: 160px;
+        }
+      }
+    </style>
+  </body>
+</html>
